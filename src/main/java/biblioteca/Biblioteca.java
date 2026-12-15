@@ -20,6 +20,18 @@ public class Biblioteca {
         return new ArrayList<>(libros.values());
     }
 
+    public List<Libro> listarDisponibles() {
+        List<Libro> disponibles = new ArrayList<>();
+
+        for (Libro libro : libros.values()) {
+            if (libro.disponible()) {
+                disponibles.add(libro);
+            }
+        }
+
+        return disponibles;
+    }
+
     public boolean prestar(int id, String persona) {
         Libro libro = libros.get(id);
         if (libro == null || !libro.disponible()) return false;
