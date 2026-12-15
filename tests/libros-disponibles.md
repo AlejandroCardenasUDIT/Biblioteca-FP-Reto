@@ -14,4 +14,10 @@ Comprobar que la opción 6 muestra los libros disponibles y que el listado cambi
 | T05 | Ejecutar BibliotecaTest | Las diez pruebas iniciales pasan. |
 
 ## Resultados
-Pendientes de ejecución.
+| Caso | Resultado obtenido | Estado |
+|---|---|---|
+| T01 | Aparecen los dos libros iniciales con ID y título. | PASS |
+| T02 | Tras prestar el libro 1, solo aparece el libro 2. | PASS |
+| T03 | Tras devolver el libro 1, aparecen los dos libros. | PASS |
+| T04 | Con ambos prestados, aparece «No hay libros disponibles». | PASS |
+| T05 | Las diez pruebas iniciales han pasado. | PASS |
