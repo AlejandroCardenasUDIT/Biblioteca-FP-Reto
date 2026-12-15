@@ -39,6 +39,7 @@ java -cp out biblioteca.Main
 | 3 | Prestar un libro disponible indicando ID y prestatario. |
 | 4 | Devolver un libro prestado indicando ID. |
 | 5 | Eliminar un libro disponible por ID. |
+| 6 | Mostrar el ID y el título de los libros disponibles para préstamo. |
 | 0 | Salir. |
 
 ## 4. Estructura
