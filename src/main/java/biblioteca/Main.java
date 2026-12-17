@@ -1,5 +1,6 @@
 package biblioteca;
 
+import java.util.List;
 import java.util.Scanner;
 
 /** Interfaz de consola. */
@@ -10,8 +11,8 @@ public class Main {
         biblioteca.agregar("La metamorfosis", "Franz Kafka");
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
-                System.out.println("\n=== Biblioteca-FP v1.0 ===");
-                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Listar libros disponibles\n0. Salir");
+                System.out.println("\n=== Biblioteca-FP v1.2 ===");
+                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Listar libros disponibles\n7. Consultar préstamos por persona\n0. Salir");
                 System.out.print("Opción: ");
                 if (!entrada.hasNextLine()) return;
                 String opcion = entrada.nextLine().strip();
@@ -48,6 +49,16 @@ public class Main {
                                 System.out.println("No hay libros disponibles");
                             }
                             for (Libro libro : biblioteca.listarDisponibles()) {
+                                System.out.printf("%d | %s%n", libro.id(), libro.titulo());
+                            }
+                        }
+                        case "7" -> {
+                            String persona = leer(entrada, "Nombre del prestatario: ");
+                            List<Libro> prestamos = biblioteca.prestamosDe(persona);
+                            if (prestamos.isEmpty()) {
+                                System.out.println("No hay préstamos activos");
+                            }
+                            for (Libro libro : prestamos) {
                                 System.out.printf("%d | %s%n", libro.id(), libro.titulo());
                             }
                         }
