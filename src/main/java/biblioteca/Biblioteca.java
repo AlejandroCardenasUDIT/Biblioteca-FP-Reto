@@ -32,6 +32,23 @@ public class Biblioteca {
         return disponibles;
     }
 
+    public List<Libro> prestamosDe(String persona) {
+        if (persona == null || persona.isBlank()) {
+            throw new IllegalArgumentException("Introduce un nombre");
+        }
+
+        String nombre = persona.strip();
+        List<Libro> prestamos = new ArrayList<>();
+
+        for (Libro libro : libros.values()) {
+            if (!libro.disponible() && libro.prestatario().equalsIgnoreCase(nombre)) {
+                prestamos.add(libro);
+            }
+        }
+
+        return prestamos;
+    }
+
     public boolean prestar(int id, String persona) {
         Libro libro = libros.get(id);
         if (libro == null || !libro.disponible()) return false;

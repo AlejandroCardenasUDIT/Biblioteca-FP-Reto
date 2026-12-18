@@ -1,4 +1,4 @@
-# Biblioteca-FP v1.0 — Reto 1.2
+# Biblioteca-FP v1.2 — Reto 1.2
 
 Aplicación de consola en Java para gestionar el catálogo y los préstamos de una biblioteca. Permite añadir, listar, prestar, devolver y eliminar libros disponibles. Incluye dos libros de ejemplo al arrancar. Los datos se mantienen en memoria y se pierden al cerrar. No requiere Maven, Gradle ni base de datos.
 
@@ -40,6 +40,7 @@ java -cp out biblioteca.Main
 | 4 | Devolver un libro prestado indicando ID. |
 | 5 | Eliminar un libro disponible por ID. |
 | 6 | Mostrar el ID y el título de los libros disponibles para préstamo. |
+| 7 | Consultar los préstamos activos de una persona. Ignora mayúsculas y espacios exteriores del nombre. |
 | 0 | Salir. |
 
 ## 4. Estructura
