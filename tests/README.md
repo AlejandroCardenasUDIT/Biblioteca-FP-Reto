@@ -18,3 +18,7 @@ Ejecutar las pruebas automatizadas indicadas en el README principal. No requiere
 | T10 | Salir y reiniciar | Se restaura el catálogo inicial (no hay persistencia). |
 
 Para cada nueva Milestone, añadir casos de prueba y registrar resultados esperados, obtenidos y PASS/FAIL.
+
+## Pruebas de v1.3
+
+Consultar [búsqueda por autor](busqueda-autor.md) para los comandos, casos, resultados y salidas reales. BusquedaAutorTest también comprueba regresiones de v1.1 y v1.2.
