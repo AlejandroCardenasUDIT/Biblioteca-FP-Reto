@@ -11,8 +11,8 @@ public class Main {
         biblioteca.agregar("La metamorfosis", "Franz Kafka");
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
-                System.out.println("\n=== Biblioteca-FP v1.2 ===");
-                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Listar libros disponibles\n7. Consultar préstamos por persona\n0. Salir");
+                System.out.println("\n=== Biblioteca-FP v1.3 ===");
+                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Listar libros disponibles\n7. Consultar préstamos por persona\n8. Buscar libros por autor\n0. Salir");
                 System.out.print("Opción: ");
                 if (!entrada.hasNextLine()) return;
                 String opcion = entrada.nextLine().strip();
@@ -60,6 +60,16 @@ public class Main {
                             }
                             for (Libro libro : prestamos) {
                                 System.out.printf("%d | %s%n", libro.id(), libro.titulo());
+                            }
+                        }
+                        case "8" -> {
+                            String autor = leer(entrada, "Autor o parte del nombre: ");
+                            List<Libro> encontrados = biblioteca.buscarPorAutor(autor);
+                            if (encontrados.isEmpty()) {
+                                System.out.println("No se encontraron libros de ese autor");
+                            }
+                            for (Libro libro : encontrados) {
+                                System.out.printf("%d | %s | %s%n", libro.id(), libro.titulo(), libro.autor());
                             }
                         }
                         case "0" -> { System.out.println("Hasta pronto."); return; }
